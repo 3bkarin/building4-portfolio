@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Building 4 - Showcase Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Playfair+Display:ital,wght=0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Color Palette Definition */
+        :root {
+            --color-light-cream: rgb(249, 248, 246);   
+            --color-warm-tan: rgb(243, 228, 201);      
+            --color-dark-chocolate: rgb(138, 95, 65);  
+            --transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--color-dark-chocolate);
+            color: var(--color-light-cream);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .rolex-font, .team-headline {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-light-cream);
+        }
+
+        /* Fixed Premium Top Navbar */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(138, 95, 65, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(243, 228, 201, 0.2);
+            z-index: 90;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-warm-tan);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-item {
+            background: transparent;
+            border: none;
+            color: var(--color-light-cream);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            padding: 5px 10px;
+            position: relative;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-warm-tan);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
+        }
+
+        .nav-item:hover {
+            color: var(--color-warm-tan);
+        }
+
+        .nav-item:hover::after {
+            width: 80%;
+        }
+
+        /* Section & Pages Setup */
+        .section-page {
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 90px 20px 60px 20px; /* added top padding for fixed navbar */
+            transition: var(--transition-smooth);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Dynamic Back Button */
+        .back-btn {
+            position: absolute;
+            top: 100px;
+            left: 50px;
+            background: transparent;
+            border: 2px solid var(--color-warm-tan);
+            color: var(--color-light-cream);
+            padding: 8px 22px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+        .back-btn:hover {
+            background: var(--color-warm-tan);
+            color: var(--color-dark-chocolate); 
+            box-shadow: 0 0 15px rgba(243, 228, 201, 0.4);
+        }
+
+        /* ------------------------------------------------ */
+        /* Transition Animation Classes */
+        /* ------------------------------------------------ */
+        .pull-up-exit { animation: pullUpExit 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        .pull-up-enter { animation: pullUpEnter 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        .pull-down-exit { animation: pullDownExit 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        .pull-down-enter { animation: pullDownEnter 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+
+        .fade-out-page { animation: fadeOutEffect 0.5s ease forwards; }
+        .fade-in-page { animation: fadeInEffect 0.5s ease 0.3s forwards; opacity: 0; }
+        .sliding-left-door { animation: slideFromLeft 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+        .sliding-right-door { animation: slideFromRight 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+        .sliding-left-door-exit { animation: slideToLeftExit 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+        .sliding-right-door-exit { animation: slideToRightExit 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+
+        .escape-left { animation: escapeToLeft 0.6s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        .escape-right { animation: escapeToRight 0.6s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        .zoom-and-fade { animation: zoomCenterFade 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards; z-index: 5; }
+
+        /* ------------------------------------------------ */
+        /* Page 1: Hero Welcome */
+        /* ------------------------------------------------ */
+        #page-hero {
+            background: linear-gradient(rgba(138, 95, 65, 0.4), rgba(40, 30, 20, 0.85)), url('صورة مجمعة بتاعتنا.jpeg') center/cover no-repeat;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        #page-hero h1 {
+            font-size: 4rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            animation: fadeInDown 1.5s ease;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .scroll-down-indicator {
+            margin-top: 50px;
+            background: transparent;
+            border: none;
+            color: var(--color-warm-tan);
+            font-size: 1.2rem;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ------------------------------------------------ */
+        /* Page 2: Project Main Showcase Card */
+        /* ------------------------------------------------ */
+        #page-project-card {
+            background-color: var(--color-dark-chocolate);
+            justify-content: space-between; 
+        }
+
+        .team-headline {
+            font-size: 4.5rem;
+            font-style: italic;
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-project-card {
+            width: 85%;
+            max-width: 1000px;
+            height: 480px;
+            background: linear-gradient(to top, rgba(40, 30, 20, 0.95), rgba(0, 0, 0, 0.15)), url('صورة مجمعة بلدنج 4.jpeg') center/cover no-repeat;
+            border: 4px solid var(--color-warm-tan); 
+            border-radius: 20px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            margin: 10px 0;
+        }
+
+        .main-project-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .main-project-card h2 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .team-description {
+            font-size: 1.35rem; 
+            line-height: 1.8;
+            text-align: center;
+            max-width: 950px;
+            width: 90%;
+            color: var(--color-light-cream);
+            margin-top: 20px;
+            font-weight: 400;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ------------------------------------------------ */
+        /* Page 3: Dashboard Sub-Hub Options */
+        /* ------------------------------------------------ */
+        #page-hub-buttons {
+            background-color: var(--color-dark-chocolate);
+            overflow: hidden; 
+        }
+
+        .sub-dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 85%;
+            max-width: 1000px;
+            position: relative;
+        }
+
+        .hub-sub-btn {
+            height: 380px;
+            border: 3px solid var(--color-warm-tan);
+            border-radius: 15px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--color-light-cream);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.9);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        #btn-go-samples { background: linear-gradient(rgba(40, 30, 20, 0.4), rgba(40, 30, 20, 0.6)), url('صورة مجمعة شاسيهات.jpeg') center/cover no-repeat; }
+        #btn-go-maquette { background: linear-gradient(rgba(40, 30, 20, 0.4), rgba(40, 30, 20, 0.6)), url('برجولا.jpeg') center/cover no-repeat; }
+
+        .hub-sub-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        .hub-sub-btn span { font-family: 'Playfair Display', serif; }
+
+        /* ------------------------------------------------ */
+        /* Page 4: 20 Sections (Samples) */
+        /* ------------------------------------------------ */
+        #page-samples {
+            background-color: var(--color-dark-chocolate);
+        }
+
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 40px;
+        }
+
+        .category-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-warm-tan);
+            border-radius: 8px;
+            color: var(--color-light-cream);
+            padding: 25px 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .category-btn:hover {
+            background-color: var(--color-warm-tan);
+            color: var(--color-dark-chocolate);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* ------------------------------------------------ */
+        /* Page 5: Maquette Section */
+        /* ------------------------------------------------ */
+        #page-maquette {
+            background-color: var(--color-dark-chocolate);
+            overflow: hidden;
+        }
+
+        .maquette-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 85%;
+            max-width: 1000px;
+            margin-top: 40px;
+        }
+
+        .maquette-card {
+            height: 350px;
+            border: 3px solid var(--color-warm-tan);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            cursor: pointer;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.85);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: var(--transition-smooth);
+        }
+
+        #card-piano-stairs { background: linear-gradient(rgba(40, 30, 20, 0.3), rgba(40, 30, 20, 0.75)), url('السلم.jpg') center/cover no-repeat; }
+        #card-smart-pergola { background: linear-gradient(rgba(40, 30, 20, 0.3), rgba(40, 30, 20, 0.75)), url('برجولا.jpeg') center/cover no-repeat; }
+
+        .maquette-card:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); }
+
+        /* ------------------------------------------------ */
+        /* Page 6: About Us Section (Dynamic Placeholder) */
+        /* ------------------------------------------------ */
+        #page-about {
+            background-color: var(--color-dark-chocolate);
+            text-align: center;
+        }
+
+        .about-placeholder-container {
+            border: 2px dashed rgba(243, 228, 201, 0.4);
+            border-radius: 20px;
+            padding: 80px 40px;
+            max-width: 800px;
+            width: 85%;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .about-placeholder-container h3 {
+            font-size: 2.5rem;
+            color: var(--color-warm-tan);
+            margin-bottom: 20px;
+        }
+
+        .about-placeholder-container p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(249, 248, 246, 0.7);
+        }
+
+        /* ------------------------------------------------ */
+        /* Modal Style for Images/Videos */
+        /* ------------------------------------------------ */
+        .modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(40, 30, 20, 0.96);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        .modal-close { position: absolute; top: 30px; right: 30px; font-size: 2rem; color: var(--color-light-cream); cursor: pointer; background: none; border: none; }
+        .display-box { width: 100%; height: 450px; border: 2px solid var(--color-warm-tan); border-radius: 12px; background: rgba(255, 255, 255, 0.03); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .display-box img, .display-box video { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        /* ------------------------------------------------ */
+        /* Animation Keyframes */
+        /* ------------------------------------------------ */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+
+        @keyframes pullUpExit { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-100vh); opacity: 0; } }
+        @keyframes pullUpEnter { from { transform: translateY(100vh); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes pullDownExit { from { transform: translateY(0); opacity: 1; } to { transform: translateY(100vh); opacity: 0; } }
+        @keyframes pullDownEnter { from { transform: translateY(-100vh); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        @keyframes fadeOutEffect { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.95); } }
+        @keyframes fadeInEffect { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideFromLeft { from { transform: translateX(-120vw); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideFromRight { from { transform: translateX(120vw); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideToLeftExit { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-120vw); opacity: 0; } }
+        @keyframes slideToRightExit { from { transform: translateX(0); opacity: 1; } to { transform: translateX(120vw); opacity: 0; } }
+
+        @keyframes escapeToLeft { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-150vw); opacity: 0; } }
+        @keyframes escapeToRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(150vw); opacity: 0; } }
+        @keyframes zoomCenterFade { 0% { transform: scale(1); opacity: 1; } 40% { transform: scale(1.1) translateX(0); opacity: 0.9; } 100% { transform: scale(2.5); opacity: 0; } }
+
+        @media (max-width: 900px) {
+            .top-navbar { padding: 0 20px; }
+            .samples-grid { grid-template-columns: repeat(2, 1fr); }
+            .sub-dashboard-container, .maquette-container { grid-template-columns: 1fr; }
+            #page-hero h1 { font-size: 2.5rem; }
+            .team-headline { font-size: 2.2rem; }
+            .team-description { font-size: 1.1rem; }
+            .hub-sub-btn { height: 250px; }
+            .back-btn { top: 90px; left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-navbar hidden" id="main-navbar">
+        <div class="nav-logo">ARCH PORTFOLIO</div>
+        <div class="nav-links">
+            <button class="nav-item" onclick="navigateTo('page-project-card')">Home</button>
+            <button class="nav-item" onclick="navigateTo('page-about')">About</button>
+        </div>
+    </nav>
+
+    <section id="page-hero" class="section-page">
+        <h1>The Smile is our secret</h1>
+        <button class="scroll-down-indicator" onclick="pullUpNavigate('page-hero', 'page-project-card')">
+            <span>Discover Projects</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </button>
+    </section>
+
+    <section id="page-project-card" class="section-page hidden">
+        <button class="back-btn" onclick="pullDownNavigate('page-project-card', 'page-hero')">Back</button>
+        <h2 class="team-headline">The Smile Is our SECRET</h2>
+
+        <div class="main-project-card" onclick="slidingDoorNavigate('page-project-card', 'page-hub-buttons')">
+            <h2>Project Building 4</h2>
+            <p style="color: var(--color-warm-tan); font-size: 1.1rem; letter-spacing: 1px;">Click to unlock visualization options</p>
+        </div>
+
+        <p class="team-description">
+            We are a different team; each of us has a unique skill, and that's what makes us stronger. Our strength isn't just in hard work and dedication, but our secret lies in the enduring friendship and love between us, and the memories we cherish.
+        </p>
+    </section>
+
+    <section id="page-hub-buttons" class="section-page hidden">
+        <button class="back-btn" onclick="slidingDoorReverse('page-hub-buttons', 'page-project-card')">Back to Project</button>
+        
+        <div class="sub-dashboard-container">
+            <div class="hub-sub-btn" id="btn-go-samples" onclick="advancedBtnNavigate('samples')">
+                <span>Samples</span>
+            </div>
+            <div class="hub-sub-btn" id="btn-go-maquette" onclick="advancedBtnNavigate('maquette')">
+                <span>Maquette</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-samples" class="section-page hidden">
+        <button class="back-btn" onclick="navigateTo('page-hub-buttons')">Back</button>
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Finishing & Implementation Sectors <span style="color: var(--color-warm-tan);">.</span></h2>
+        
+        <div class="samples-grid" id="samples-grid-container">
+            <button class="category-btn" onclick="openGallery('Electricity')">1- Electricity</button>
+            <button class="category-btn" onclick="openGallery('Plumbing')">2- Plumbing</button>
+            <button class="category-btn" onclick="openGallery('Gypsum Board')">3- Gypsum Board</button>
+            <button class="category-btn" onclick="openGallery('Marble')">4- Marble</button>
+            <button class="category-btn" onclick="openGallery('Granite')">5- Granite</button>
+            <button class="category-btn" onclick="openGallery('Porcelain')">6- Porcelain</button>
+            <button class="category-btn" onclick="openGallery('Ceramics')">7- Ceramics</button>
+            <button class="category-btn" onclick="openGallery('Gardens & Landscape')">8- Gardens & Landscape</button>
+            <button class="category-btn" onclick="openGallery('Smart System IoT')">9- Smart System IoT</button>
+            <button class="category-btn" onclick="openGallery('Fire System')">10- Fire System</button>
+            <button class="category-btn" onclick="openGallery('HVAC')">11- HVAC</button>
+            <button class="category-btn" onclick="openGallery('Plastering')">12- Plastering</button>
+            <button class="category-btn" onclick="openGallery('Joints')">13- Joints</button>
+            <button class="category-btn" onclick="openGallery('Glass')">14- Glass</button>
+            <button class="category-btn" onclick="openGallery('Bricks')">15- Bricks</button>
+            <button class="category-btn" onclick="openGallery('Ceilings')">16- Ceilings</button>
+            <button class="category-btn" onclick="openGallery('Swimming Pools')">17- Swimming Pools</button>
+            <button class="category-btn" onclick="openGallery('Paints')">18- Paints</button>
+            <button class="category-btn" onclick="openGallery('Corners')">19- Corners</button>
+            <button class="category-btn" onclick="openGallery('Iron Works')">20- Iron Works</button>
+        </div>
+    </section>
+
+    <section id="page-maquette" class="section-page hidden">
+        <button class="back-btn" onclick="navigateTo('page-hub-buttons')">Back</button>
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Interactive Models & Maquette <span style="color: var(--color-warm-tan);">.</span></h2>
+        
+        <div class="maquette-container">
+            <div class="maquette-card" id="card-piano-stairs" onclick="openVideoPlayer('Piano Stairs', 'السلم.mp4')">
+                <h3>Piano Stairs</h3>
+                <p style="color: var(--color-warm-tan); font-size: 0.9rem;">Click to play presentation video</p>
+            </div>
+            <div class="maquette-card" id="card-smart-pergola" onclick="openVideoPlayer('Smart Pergola', 'برجولا.mp4')">
+                <h3>Smart Pergola</h3>
+                <p style="color: var(--color-warm-tan); font-size: 0.9rem;">Click to play presentation video</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-about" class="section-page hidden">
+        <div class="about-placeholder-container">
+            <h3>Our Creative Team</h3>
+            <p>Data and team profiles are currently being gathered. Once ready, this section will premium-showcase individual photos, names, and engineering specializations beautifully.</p>
+        </div>
+    </section>
+
+    <div class="modal" id="global-modal">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-content-area">
+            <h2 id="modal-title">Sector Media Gallery</h2>
+            <div class="display-box" id="modal-display-box"></div>
+        </div>
+    </div>
+
+    <script>
+        // Core Navigation with Navbar Visibility Strategy
+        function navigateTo(pageId) {
+            document.querySelectorAll('.section-page').forEach(page => {
+                page.classList.add('hidden');
+                page.classList.remove('pull-up-exit', 'pull-up-enter', 'pull-down-exit', 'pull-down-enter', 'fade-out-page', 'fade-in-page'); 
+            });
+            clearAllTransitionClasses();
+            
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.remove('hidden');
+
+            // Manage Navbar Visibility (Hide on Hero, show elsewhere)
+            const navbar = document.getElementById('main-navbar');
+            if (pageId === 'page-hero') {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+
+            window.scrollTo({ top: 0 });
+        }
+
+        function clearAllTransitionClasses() {
+            const samplesBtn = document.getElementById('btn-go-samples');
+            const maquetteBtn = document.getElementById('btn-go-maquette');
+            if(samplesBtn) samplesBtn.classList.remove('sliding-left-door', 'sliding-left-door-exit', 'escape-left', 'zoom-and-fade');
+            if(maquetteBtn) maquetteBtn.classList.remove('sliding-right-door', 'sliding-right-door-exit', 'escape-right', 'zoom-and-fade');
+            
+            const maquetteStairs = document.getElementById('card-piano-stairs');
+            const maquettePergola = document.getElementById('card-smart-pergola');
+            if(maquetteStairs) maquetteStairs.classList.remove('sliding-left-door');
+            if(maquettePergola) maquettePergola.classList.remove('sliding-right-door');
+
+            const samplesGrid = document.getElementById('samples-grid-container');
+            if(samplesGrid) samplesGrid.classList.remove('sliding-right-door');
+        }
+
+        // Pull Up Action
+        function pullUpNavigate(currentPageId, nextPageId) {
+            const current = document.getElementById(currentPageId);
+            const next = document.getElementById(nextPageId);
+            current.classList.add('pull-up-exit');
+            next.classList.remove('hidden');
+            next.classList.add('pull-up-enter');
+            
+            // Activate navbar on entering second page
+            document.getElementById('main-navbar').classList.remove('hidden');
+
+            setTimeout(() => {
+                current.classList.add('hidden');
+                current.classList.remove('pull-up-exit');
+                next.classList.remove('pull-up-enter');
+                window.scrollTo({ top: 0 });
+            }, 800);
+        }
+
+        // Pull Down Reverse
+        function pullDownNavigate(currentPageId, nextPageId) {
+            const current = document.getElementById(currentPageId);
+            const next = document.getElementById(nextPageId);
+            current.classList.add('pull-down-exit');
+            next.classList.remove('hidden');
+            next.classList.add('pull-down-enter');
+
+            if(nextPageId === 'page-hero') {
+                document.getElementById('main-navbar').classList.add('hidden');
+            }
+
+            setTimeout(() => {
+                current.classList.add('hidden');
+                current.classList.remove('pull-down-exit');
+                next.classList.remove('pull-down-enter');
+                window.scrollTo({ top: 0 });
+            }, 800);
+        }
+
+        // Sliding Doors Entrance
+        function slidingDoorNavigate(currentPageId, nextPageId) {
+            const current = document.getElementById(currentPageId);
+            const next = document.getElementById(nextPageId);
+            const leftDoor = document.getElementById('btn-go-samples');
+            const rightDoor = document.getElementById('btn-go-maquette');
+            current.classList.add('fade-out-page');
+            setTimeout(() => {
+                current.classList.add('hidden');
+                current.classList.remove('fade-out-page');
+                next.classList.remove('hidden');
+                clearAllTransitionClasses();
+                leftDoor.classList.add('sliding-left-door');
+                rightDoor.classList.add('sliding-right-door');
+                window.scrollTo({ top: 0 });
+            }, 500);
+        }
+
+        // Sliding Doors Reverse Out
+        function slidingDoorReverse(currentPageId, nextPageId) {
+            const current = document.getElementById(currentPageId);
+            const next = document.getElementById(nextPageId);
+            const leftDoor = document.getElementById('btn-go-samples');
+            const rightDoor = document.getElementById('btn-go-maquette');
+
+            leftDoor.classList.remove('sliding-left-door');
+            rightDoor.classList.remove('sliding-right-door');
+            leftDoor.classList.add('sliding-left-door-exit');
+            rightDoor.classList.add('sliding-right-door-exit');
+
+            next.classList.remove('hidden');
+            next.classList.add('fade-in-page');
+            setTimeout(() => {
+                current.classList.add('hidden');
+                clearAllTransitionClasses();
+                next.classList.remove('fade-in-page');
+                window.scrollTo({ top: 0 });
+            }, 600);
+        }
+
+        // Cinematic Zoom & Explode Button Navigation
+        function advancedBtnNavigate(targetType) {
+            const samplesBtn = document.getElementById('btn-go-samples');
+            const maquetteBtn = document.getElementById('btn-go-maquette');
+            const currentHubPage = document.getElementById('page-hub-buttons');
+
+            if (targetType === 'maquette') {
+                samplesBtn.classList.add('escape-left');
+                maquetteBtn.classList.add('zoom-and-fade');
+
+                setTimeout(() => {
+                    currentHubPage.classList.add('hidden');
+                    const maquettePage = document.getElementById('page-maquette');
+                    maquettePage.classList.remove('hidden');
+                    clearAllTransitionClasses();
+                    document.getElementById('card-piano-stairs').classList.add('sliding-left-door');
+                    document.getElementById('card-smart-pergola').classList.add('sliding-right-door');
+                    window.scrollTo({ top: 0 });
+                }, 700);
+
+            } else if (targetType === 'samples') {
+                maquetteBtn.classList.add('escape-right');
+                samplesBtn.classList.add('zoom-and-fade');
+
+                setTimeout(() => {
+                    currentHubPage.classList.add('hidden');
+                    const samplesPage = document.getElementById('page-samples');
+                    samplesPage.classList.remove('hidden');
+                    clearAllTransitionClasses();
+                    document.getElementById('samples-grid-container').classList.add('sliding-right-door');
+                    window.scrollTo({ top: 0 });
+                }, 700);
+            }
+        }
+
+        // Modal Engine
+        function openGallery(categoryName) {
+            const modal = document.getElementById('global-modal');
+            const title = document.getElementById('modal-title');
+            const displayBox = document.getElementById('modal-display-box');
+            title.innerText = `Portfolio Gallery: ${categoryName}`;
+            displayBox.innerHTML = `<img src="${categoryName}.jpg" alt="${categoryName} Showcase" onerror="this.src='https://via.placeholder.com/800x450/8a5f41/f9f8f6?text=Add+${categoryName.replace(/\s+/g, '+')}+Image+Here'">`;
+            modal.classList.add('active');
+        }
+
+        function openVideoPlayer(projectName, videoSrc) {
+            const modal = document.getElementById('global-modal');
+            const title = document.getElementById('modal-title');
+            const displayBox = document.getElementById('modal-display-box');
+            title.innerText = `Project Showcase: ${projectName}`;
+            displayBox.innerHTML = `
+                <video controls autoplay style="width:100%; height:100%;">
+                    <source src="${videoSrc}" type="video/mp4">
+                    Please place the video file named <strong>${videoSrc}</strong> in your root project folder.
+                </video>
+            `;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('global-modal');
+            const displayBox = document.getElementById('modal-display-box');
+            displayBox.innerHTML = '';
+            modal.classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('global-modal');
+            if (event.target == modal) { closeModal(); }
+        }
+    </script>
+</body>
+</html>
